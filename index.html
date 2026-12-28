@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2563eb" />
+  <title>Mis Apps</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Crect x='14' y='14' width='15' height='15' rx='4' fill='%23ffffff'/%3E%3Crect x='35' y='14' width='15' height='15' rx='4' fill='%23bfdbfe'/%3E%3Crect x='14' y='35' width='15' height='15' rx='4' fill='%23bfdbfe'/%3E%3Crect x='35' y='35' width='15' height='15' rx='4' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --accent: #2563eb;
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-hover: 0 10px 24px rgba(15, 23, 42, 0.09);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --surface: #1e293b;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --border: #334155;
+        --accent: #60a5fa;
+        --shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+        --shadow-hover: 0 12px 26px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 2rem 1.25rem 3rem;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-top: 0.2rem;
+    }
+
+    .search {
+      width: 100%;
+      max-width: 260px;
+      padding: 0.6rem 0.9rem;
+      border-radius: 0.75rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .search:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1.25rem;
+      border-radius: 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--accent);
+    }
+
+    .card:active {
+      transform: scale(0.985);
+    }
+
+    .icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .name {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      background: var(--border);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .desc {
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .empty {
+      color: var(--muted);
+      font-size: 0.95rem;
+      padding: 2rem 0;
+      text-align: center;
+      grid-column: 1 / -1;
+    }
+
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div>
+        <h1>Mis Apps</h1>
+        <p class="subtitle">Acceso rápido a mis aplicaciones web personales</p>
+      </div>
+      <input id="search" class="search hidden" type="search" placeholder="Buscar app..." aria-label="Buscar aplicación" />
+    </header>
+
+    <section id="grid" class="grid" aria-label="Lista de aplicaciones"></section>
+  </main>
+
+  <script>
+    // Añade aquí tus nuevas aplicaciones
+    const APPS = [
+      {
+        name: 'MisCromos',
+        description: 'Control y seguimiento de colecciones de cromos y especiales.',
+        url: 'https://ahc-album-cromos.vercel.app', 
+        icon: '🎴',
+        tag: 'Familia',
+        color: '#10b981',
+        newTab: false
+      },
+      {
+        name: 'Visor LEGO',
+        description: 'Catálogo de sets y manuales de instrucciones en PDF.',
+        url: 'https://ahc-lego-viewer.vercel.app', // <-- Sustituir por tu URL real
+        icon: '🧱',
+        tag: 'Hobby',
+        color: '#f59e0b',
+        newTab: false
+      }
+      /* Ejemplo para la siguiente app:
+      ,{
+        name: 'Nombre App',
+        description: 'Descripción breve de lo que hace.',
+        url: 'https://tu-nueva-app.vercel.app',
+        icon: '⚡',
+        tag: 'Utilidad',
+        color: '#3b82f6',
+        newTab: false
+      }
+      */
+    ];
+
+    const grid = document.getElementById('grid');
+    const searchInput = document.getElementById('search');
+
+    const normalize = (str) =>
+      str.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+    function render(filterText = '') {
+      const q = normalize(filterText.trim());
+      const items = APPS.filter((app) =>
+        normalize(`${app.name} ${app.description} ${app.tag || ''}`).includes(q)
+      );
+
+      grid.innerHTML = '';
+
+      if (items.length === 0) {
+        const msg = document.createElement('p');
+        msg.className = 'empty';
+        msg.textContent = 'No hay aplicaciones que coincidan con la búsqueda.';
+        grid.appendChild(msg);
+        return;
+      }
+
+      for (const app of items) {
+        const card = document.createElement('a');
+        card.className = 'card';
+        card.href = app.url;
+        if (app.newTab) {
+          card.target = '_blank';
+          card.rel = 'noopener noreferrer';
+        }
+
+        const iconBox = document.createElement('div');
+        iconBox.className = 'icon';
+        iconBox.style.backgroundColor = `${app.color}20`;
+        iconBox.style.border = `1px solid ${app.color}40`;
+        iconBox.textContent = app.icon;
+
+        const info = document.createElement('div');
+        info.className = 'info';
+
+        const titleRow = document.createElement('div');
+        titleRow.className = 'title-row';
+
+        const name = document.createElement('span');
+        name.className = 'name';
+        name.textContent = app.name;
+        titleRow.appendChild(name);
+
+        if (app.tag) {
+          const tag = document.createElement('span');
+          tag.className = 'tag';
+          tag.textContent = app.tag;
+          titleRow.appendChild(tag);
+        }
+
+        const desc = document.createElement('p');
+        desc.className = 'desc';
+        desc.textContent = app.description;
+
+        info.appendChild(titleRow);
+        info.appendChild(desc);
+        card.appendChild(iconBox);
+        card.appendChild(info);
+        grid.appendChild(card);
+      }
+    }
+
+    // El buscador se muestra automáticamente cuando haya más de 3 apps
+    if (APPS.length > 3) {
+      searchInput.classList.remove('hidden');
+      searchInput.addEventListener('input', (e) => render(e.target.value));
+    }
+
+    render();
+  </script>
+</body>
+</html>

@@ -3,8 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#2563eb" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#f4f6f9" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)" />
   <title>Mis Apps</title>
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Crect x='14' y='14' width='15' height='15' rx='4' fill='%23ffffff'/%3E%3Crect x='35' y='14' width='15' height='15' rx='4' fill='%23bfdbfe'/%3E%3Crect x='14' y='35' width='15' height='15' rx='4' fill='%23bfdbfe'/%3E%3Crect x='35' y='35' width='15' height='15' rx='4' fill='%23ffffff'/%3E%3C/svg%3E" />
   <style>
     :root {
@@ -189,7 +193,7 @@
       {
         name: 'MisCromos',
         description: 'Control y seguimiento de colecciones de cromos y especiales.',
-        url: 'https://ahc-album-cromos.vercel.app', 
+        url: 'https://ahc-album-cromos.vercel.app',
         icon: '🎴',
         tag: 'Familia',
         color: '#10b981',
@@ -198,7 +202,7 @@
       {
         name: 'Visor LEGO',
         description: 'Catálogo de sets y manuales de instrucciones en PDF.',
-        url: 'https://ahc-lego-viewer.vercel.app', 
+        url: 'https://ahc-lego-viewer.vercel.app',
         icon: '🧱',
         tag: 'Hobby',
         color: '#f59e0b',
@@ -207,7 +211,7 @@
       {
         name: 'Juego de Matrículas',
         description: 'Juego de palabras en español a partir de las tres letras de una matrícula.',
-        url: 'https://ahc-validador-matriculas.vercel.app/', 
+        url: 'https://ahc-validador-matriculas.vercel.app/',
         icon: '🚗',
         tag: 'Juego',
         color: '#3b82f6',
@@ -300,6 +304,12 @@
     }
 
     render();
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>
